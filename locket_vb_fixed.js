@@ -8,7 +8,7 @@
 var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
 var obj = JSON.parse($response.body);
 
-if (ua.includes("Locket")) {
+if (ua.toLowerCase().includes("locket")) {
     obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
     obj.entries = obj.entries || {};
 
@@ -30,10 +30,17 @@ if (ua.includes("Locket")) {
             video: "enabled",
             custom_widget_frames: "enabled",
             streak_recovery: "enabled",
+            camera_filter: "enabled",
+            camera_filters: "enabled",
+            filters: "enabled",
+            face_filters: "enabled",
+            ar_filters: "enabled",
             ai_filters: "enabled",
             generative_ai: "enabled",
             portrait_mode: "enabled",
-            background_removal: "enabled"
+            background_removal: "enabled",
+            custom_filters: "enabled",
+            filter_pack: "enabled"
         }),
         upsell_features: JSON.stringify({
             app_icon_picker: true,
@@ -41,7 +48,14 @@ if (ua.includes("Locket")) {
             camera_theme: true,
             locket_views: true,
             remove_ads: true,
-            custom_widget_frames: true
+            custom_widget_frames: true,
+            camera_filter: true,
+            camera_filters: true,
+            filters: true,
+            face_filters: true,
+            ar_filters: true,
+            ai_filters: true,
+            filter_pack: true
         }),
         paywall_presentation_config: JSON.stringify({
             uid: "paywall_testflight",
@@ -164,6 +178,15 @@ if (ua.includes("Locket")) {
         // ============================================================
         // AI FILTER CONFIG (fix by Gau + SuperSpoony)
         // ============================================================
+        camera_filter_enabled: "true",
+        camera_filters_enabled: "true",
+        filters_enabled: "true",
+        face_filters_enabled: "true",
+        show_filter_button: "true",
+        allows_custom_filters: "true",
+        filter_button_visible: "true",
+        sheet_enabled: "true",
+        open_sheet_immediately: "true",
         ai_filters_enabled: "true",
         ai_filter_gate: "enabled",
         generative_ai_filters_enabled: "true",

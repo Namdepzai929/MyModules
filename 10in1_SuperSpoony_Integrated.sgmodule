@@ -1,6 +1,6 @@
-﻿#!name = All In One Pro Max Ultimate (SuperSpoony Locket Gold)
-#!desc = YouTube + Locket Gold + SoundCloud + Spotify + Nhiều App khác
-#!author = Gấu Lùz CUTO & SuperSpoony
+﻿#!name = All In One Pro Max Ultimate (SuperSpoony & Filter Fixed)
+#!desc = YouTube + Locket Gold (Full Filter) + SoundCloud + Spotify + Nhiều App khác
+#!author = Gấu Lùz CUTO & SuperSpoony (Fixed by Namdepzai929)
 
 #Shadowrocket / Surge Module Unlock nhiều app VIP
 
@@ -34,11 +34,7 @@ youtube.request = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com
 youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch),requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/duyvinh09/Module_IOS/refs/heads/main/js/youtube.response.js,argument="{"lyricLang":"vi","captionLang":"vi","blockUpload":true,"blockImmersive":true,"debug":false}"
 
 # ===== Spotify iOS15 (app2smile) =====
-#!name=Spotify(iOS15)
-#!desc=????premium,??????,?????????
-
 spotify-json = type=http-request,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(artistview\/v1\/artist|album-entity-view\/v2\/album)\/,requires-body=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js
-
 spotify-proto = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)$,requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js,script-update-interval=0
 
 #SoundCloud
@@ -65,15 +61,15 @@ Camscanner = type=http-response,pattern=https:\/\/(api|api-cs.*)\.intsig\.net\/p
 #BeautyPlus
 BeautyPlus = type=http-response,pattern=https:\/\/(api\.mr\.pixocial\.com\/v1\/manual_unlock|newbeee-api\.beautyplus\.com\/api\/v1\/asset\/balance),requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/duyvinh09/Module_IOS/refs/heads/main/js/BeautyPlus.js
 
-#Locket Gold (SuperSpoony)
-# 1. Tùy chỉnh Feature, Video 60s & Caption cá nhân
-locket_remote = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-.*,script-path=https://locketgold.superspoony.com/vb,requires-body=true,max-size=524288,timeout=60
+#Locket Gold & Full Filter Unlock
+# 1. Tùy chỉnh Feature, Video 60s, Caption & Bộ lọc Filter
+locket_remote = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-.*,script-path=https://raw.githubusercontent.com/Namdepzai929/MyModules/refs/heads/main/locket_vb_fixed.js,requires-body=true,max-size=-1,timeout=60
 
 # 2. Xóa ETag Header chống dính Cache (by hailam)
 deleteHeader = type=http-request,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://locketgold.superspoony.com/pc,timeout=60
 
-# 3. Kích hoạt Gold & Ngày 29/11/2024 (by hailam)
-revenuecat = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://locketgold.superspoony.com/mc,requires-body=true,max-size=-1,timeout=60
+# 3. Kích hoạt Gold & Toàn bộ Gói Filter (Packs)
+revenuecat = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/Namdepzai929/MyModules/refs/heads/main/locket_rc_fixed.js,requires-body=true,max-size=-1,timeout=60
 
 [Map Local]
 ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data="" status-code=200
