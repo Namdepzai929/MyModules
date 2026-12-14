@@ -1,0 +1,35 @@
+#!name = YouTube VIP Pro Max
+#!desc = Chặn quảng cáo YouTube & YouTube Music, phát nền, Picture-in-Picture (PiP), dịch phụ đề & lời bài hát tiếng Việt (Tối ưu cho Shadowrocket)
+#!author = Namdepzai929 (Core by Maasea)
+#!system = iOS
+
+[Rule]
+# Chặn giao thức QUIC (UDP) để ép YouTube chạy qua HTTPS/TCP cho phép MITM lọc quảng cáo
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
+
+[URL Rewrite]
+# Chặn các request quảng cáo & theo dõi của YouTube
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad _ reject-200
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads _ reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) _ reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext _ reject-200
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
+
+[Map Local]
+# Trả về rỗng cho request khởi tạo luồng phát quảng cáo
+^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data="" status-code=200
+
+[Script]
+# 1. Xử lý dữ liệu YouTube & YouTube Music (Chặn quảng cáo, phát nền, PiP, dịch phụ đề & lời nhạc tiếng Việt)
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/2ead6ff5950d7722c4aa6658998904ef78eee531/Script/Youtube/youtube.response.js,argument="{"lyricLang":"vi","captionLang":"vi","blockUpload":true,"blockImmersive":true,"blockShorts":false,"debug":false}"
+
+# 2. Giải mã & lọc quảng cáo luồng Onesie UMP cục bộ (Tránh lỗi tự chuyển video trên Shadowrocket)
+youtube.response.init = type=http-response,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/2ead6ff5950d7722c4aa6658998904ef78eee531/Script/Youtube/youtube.ump.js
+
+# 3. Xử lý request khởi tạo phát & làm sạch header log_event để lấy cấu hình khóa Onesie
+youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/2ead6ff5950d7722c4aa6658998904ef78eee531/Script/Youtube/youtube.request.js
+youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/2ead6ff5950d7722c4aa6658998904ef78eee531/Script/Youtube/youtube.request.js
+
+[MITM]
+hostname = %APPEND%, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com
